@@ -1,62 +1,43 @@
-# Audit 'n Fix
+# Linsec
 
 > [!IMPORTANT]
 >
-> Remember to use your own judgement, and apply steps as needed in accordance with your scenario.
+> Remember to use your own judgement and
+> apply steps as needed in accordance with your scenario.
 
-Modern Bash scripts for auditing and securing, made with a burning passion to challenge red teams.
+Modern Bash scripts for auditing and securing,
+made with burning passion, made for you to clear the low-hanging fruit
+so that you can get to fixing issues others can't.
+
+## Requirements
+
+`main.sh` runs these checks on startup and offers to proceed anyway if any of them fail:
+
+- Running w/ Bash interpreter (and not sourced)
+- Root/UID 0 (`sudo`)
+- SystemD or SysV `init` as PID 1
+- An interactive terminal
+- A supported package manager: `apt-get`, `dnf`, `yum`, `pacman` or `pkg`
+- Complete UID/GID bounding definitions in `/etc/login.defs`
+
+It then audits the shared libraries of a handful of core tools
+and asks the package manager to verify them and report their owning package.
+If anything listed there isn't owned by the system, stop and deal with that first.
+On Debian-based systems this check needs `debsums`.
 
 ## Usage
 
-1. Read and execute any manual securing steps in `./manual.md`.
+1. Clone the repository
+  **with the `--recurse-submodules` flag** to pull dependencies.
 
-2. Run `sudo ./main.sh`
-	- You will be presented with a list of scripts,
-		see the section regarding the [sub-scripts](#scripts) to aid your selections.
+1. Run `sudo ./main.sh`
+  You will be presented with a list of scripts,
+  see the section regarding the [sub-scripts](#scripts) to aid your selections.
 
-## Scripts
+Note-worthy findings that don't fit on a terminal are written to `logs/<date>/` inside the repository directory.
 
-Located @ `./scripts/`
+## Other pages
 
-1. `auth/`: category of scripts relating to authentication.
-	- `pam.sh`:
-		A script regarding the [PAM](https://answers.securityscientist.net/q/15966/what-is-pluggable-authentication-modules-pam) system.
-		This script handles things such as configuring password complexity/length requirements
-		and disabling `nullok` (disallowing users with no password to authenticate).
-	- `passwd-expiries.sh`:
-		A script regarding mandatory password expiration, minimum-before-reset timings,
-		along with the timings before a warning is issued to the user regarding their incoming
-		mandatory password reset.
-		Changes made here apply to only existing users at the moment.
-	- `shadows.sh`:
-		Moves hashes from
-
-1. `caps/`
-	- `limits.conf.sh`
-	- `profile.sh`
-	- `slices.sh`
-
-1. `kernel/`
-	- `active-modules.sh`
-	- `inactive-modules.sh`
-	- `sysctl.sh`
-	- `systemd.sh`
-
-1. `software/`
-	- `main-services/`
-		- `apache.sh`
-		- `nginx.sh`
-		- `sql.md`
-		- `ssh.sh`
-		- `vsftpd.sh`
-	- `motd.sh`
-	- `repos.sh`
-	- `service-audit.sh`
-
-1. `cron.sh`
-
-1. `filesystem.sh`
-
-1. `firewall.sh`
-
-1. `users.sh`
+- [Manual Tasks](Manual-Tasks)
+  Things that can't (or shouldn't) be automated, such as forensic tooling,
+  updates, display manager settings and finding files.

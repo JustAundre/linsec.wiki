@@ -13,7 +13,7 @@ Anything that builds a baseline (AIDE, `rkhunter --propupd`) should only be run 
 sudo apt-get install debsecan debsums lynis rkhunter chkrootkit clamav aide needrestart
 
 # RHEL (most of these live in EPEL: sudo dnf install epel-release)
-sudo dnf install lynis rkhunter chkrootkit clamav clamav-update aide openscap-scanner scap-security-guide
+sudo dnf install lynis rkhunter chkrootkit clamav clamav-update aide
 
 # Arch (a few of these may be AUR-only)
 sudo pacman -S arch-audit lynis rkhunter clamav
@@ -73,16 +73,6 @@ OpenSCAP scores the system against a benchmark profile such as CIS or STIG.
 # Lynis: the report lands in /var/log/lynis-report.dat
 sudo lynis audit system
 sudo grep -E '^(warning|suggestion)\[\]' /var/log/lynis-report.dat
-
-# OpenSCAP: the available datastreams vary by distribution
-ls /usr/share/xml/scap/ssg/content/
-
-# Lists profiles
-sudo oscap info /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
-sudo oscap xccdf eval \
-	--profile xccdf_org.ssgproject.content_profile_cis \
-	--results results.xml --report report.html \
-	/usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
 ```
 
 ### Rootkits & Malware
@@ -248,7 +238,7 @@ Disable automatic login
 Inside `/etc/gdm/custom.conf`:
 
 ```properties
-AutomaticLoginEnable=false 
+AutomaticLoginEnable=false
 ```
 
 ### SDDM
